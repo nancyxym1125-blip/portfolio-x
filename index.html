@@ -458,6 +458,20 @@
     .detail-award-badge { color:#fff; border-radius:999px; background:var(--acid); }
     @media (max-width:760px) { .hero { min-height:calc(100svh - 58px); padding:80px 4vw 38px; } .hero h1 { font-size:clamp(46px,13vw,68px); } .hero-aside p { font-size:17px; } .section { padding:64px 4vw; } .section h2 { font-size:clamp(36px,10vw,52px); } #about .portrait { min-height:390px; border-radius:22px; } .project,.project.wide { min-height:390px; border-radius:20px; } .project-info h3 { font-size:29px; } .archive { grid-template-columns:1fr 1fr; } .contact h2 { font-size:48px; } }
 
+    /* Focused horizontal project rail, inspired by the supplied motion reference. */
+    .work { overflow:hidden; }
+    .work .projects { display:flex; width:100vw; max-width:none; gap:clamp(18px,3vw,44px); margin:0 calc(50% - 50vw); padding:8px calc((100vw - min(68vw,760px))/2) 30px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; background:transparent; }
+    .work .projects::-webkit-scrollbar { display:none; }
+    .work .project,.work .project.wide { flex:0 0 min(68vw,760px); min-height:440px; grid-column:auto; border-radius:999px; scroll-snap-align:center; opacity:.48; transform:scale(.86); transform-origin:center; transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .45s ease,filter .45s ease; }
+    .work .project::before { content:''; position:absolute; z-index:2; top:32px; bottom:32px; left:50%; width:1px; background:rgba(255,255,255,.42); pointer-events:none; }
+    .work .project.is-active { opacity:1; transform:scale(1); }
+    .work .project:not(.is-active) img { filter:saturate(.55) contrast(.92) brightness(.9); }
+    .work .project.is-active:hover img { transform:scale(1.035); }
+    .work .project-info { padding:32px 46px; }
+    .work .project-info .tag { position:relative; z-index:3; }
+    .work .project-info h3 { max-width:460px; margin-top:30px; font-size:clamp(28px,3vw,42px); }
+    @media (max-width:760px) { .work .projects { gap:16px; padding:8px 14vw 22px; } .work .project,.work .project.wide { flex-basis:72vw; min-height:360px; border-radius:44px; transform:scale(.92); } .work .project.is-active { transform:scale(1); } .work .project::before { top:20px; bottom:20px; } .work .project-info { padding:22px 26px; } .work .project-info h3 { margin-top:22px; font-size:24px; } }
+
     /* Clay-inspired system: warm canvas, rounded display, playful saturated surfaces (disabled — Apple system restored) */
     @media (max-width:0px) {
     :root { --paper:#fffaf0; --ink:#0a0a0a; --line:#e5e5e5; --acid:#0a0a0a; --rust:#0a0a0a; --sans:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif; }
@@ -610,6 +624,9 @@
     mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobileNav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +';}));
     const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
     const filters=document.querySelectorAll('.filter'), projects=document.querySelectorAll('.project');
+    const projectRail=document.querySelector('.projects');
+    const projectFocusObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){projects.forEach(project=>project.classList.remove('is-active'));entry.target.classList.add('is-active')}}),{root:projectRail,threshold:.62});
+    projects.forEach(project=>projectFocusObserver.observe(project));
     filters.forEach(filter=>filter.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));filter.classList.add('active');const key=filter.dataset.filter;projects.forEach(p=>p.hidden=key!=='all'&&!p.dataset.category.includes(key));}));
     const dialog=document.querySelector('#project-dialog');
     projects.forEach(card=>card.addEventListener('click',()=>{document.querySelector('#dialog-image').src=card.dataset.image;document.querySelector('#dialog-image').alt=card.dataset.title;document.querySelector('#dialog-year').textContent=card.dataset.year;document.querySelector('#dialog-title').textContent=card.dataset.title;document.querySelector('#dialog-description').textContent=card.dataset.description;dialog.showModal();}));

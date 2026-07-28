@@ -1,4 +1,7 @@
 node_modules/
 .pnpm-store/
+dist/
 .DS_Store
-assets/hero-light.mp4
+.env
+.env.*
+!.env.example
