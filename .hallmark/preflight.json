@@ -1,0 +1,10 @@
+{
+  "date": "2026-08-14",
+  "framework": "Vanilla HTML + inline CSS/JS (Vite entry: index.html); Next.js app also present but not modified",
+  "fonts": ["Inter", "DM Mono", "Noto Sans SC", "Barlow Condensed (introduced by Hallmark)"],
+  "palette": "Existing dark/light portfolio with acid green and warm orange accents; normalized into tokens.css",
+  "motion": "Native CSS transitions, IntersectionObserver reveals, autoplay video; no motion library detected",
+  "spacing": "Existing clamp-based spacing; normalized into token scale in tokens.css",
+  "preserved": ["existing project cards and CDN images", "hero video", "motion showcase video", "filters", "detail modal and award badge", "archive, journey, contact sections"],
+  "introduced": ["Catalogue numbered macrostructure", "editorial token system", "mobile-first responsive rules", "focus-visible states", "reduced-motion handling", "limited reveal motion"]
+}

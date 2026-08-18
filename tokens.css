@@ -1,0 +1,49 @@
+/* Hallmark tokens · editorial / Photographic · Newsprint */
+:root {
+  --color-paper: oklch(96% 0.012 82);
+  --color-paper-2: oklch(91% 0.018 82);
+  --color-ink: oklch(20% 0.018 42);
+  --color-ink-2: oklch(27% 0.022 48);
+  --color-rule: oklch(52% 0.018 70);
+  --color-muted: oklch(46% 0.018 58);
+  --color-accent: oklch(62% 0.16 38);
+  --color-accent-warm: oklch(70% 0.14 58);
+  --color-accent-ink: oklch(20% 0.018 42);
+  --color-focus: oklch(54% 0.18 42);
+
+  --font-display: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+  --font-body: 'IBM Plex Sans', 'Noto Sans SC', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 7rem;
+  --page-gutter: clamp(1rem, 5vw, 5rem);
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.875rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.5rem;
+  --text-xl: clamp(2.75rem, 6vw, 6rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-short: 0ms;
+  --dur-base: 0ms;
+  --dur-long: 0ms;
+  --dur-reduced: 120ms;
+
+  --rule-thin: 1px;
+  --radius-none: 0;
+  --radius-pill: 999px;
+  --z-progress: 70;
+  --z-header: 40;
+  --z-modal: 400;
+}
